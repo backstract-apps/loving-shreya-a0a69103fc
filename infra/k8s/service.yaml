@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: loving-shreya-a0a69103fc-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: loving-shreya-a0a69103fc
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

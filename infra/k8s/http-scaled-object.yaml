@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: loving-shreya-a0a69103fc-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-9bb17d-coll-efc3d2fd085d44e982fe08a8a5314554/ # e.g. /infallible-naveen-... loving-shreya-a0a69103fc/
+  scaleTargetRef:
+    name: loving-shreya-a0a69103fc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: loving-shreya-a0a69103fc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
